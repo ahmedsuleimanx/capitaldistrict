@@ -89,7 +89,7 @@
 
 ### Bank Contact Details Added
 - [x] 55 Gilbert Street, Cooee, Tasmania
-- [x] Phone: (03) 6255 2679
+- [x] Phone: (03) 3465 0415
 - [x] Added PublicFooter to auth pages (sign-in/sign-up)
 - [x] Added DashboardInfoFooter to dashboard pages
 

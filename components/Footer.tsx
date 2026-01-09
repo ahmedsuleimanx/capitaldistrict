@@ -13,7 +13,7 @@ export const BANK_CONTACT_INFO = {
   city: 'Cooee',
   state: 'Tasmania',
   country: 'Australia',
-  phone: '(03) 6255 2679',
+  phone: '(03) 3465 0415',
   email: 'horizonbankau@gmail.com',
   hours: 'Mon-Fri: 9:00 AM - 5:00 PM AEST',
 }
@@ -100,12 +100,12 @@ export const PublicFooter = () => {
                   {BANK_CONTACT_INFO.phone}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
+              {/* <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 flex-shrink-0 text-blue-400" />
                 <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="hover:text-white transition-colors">
                   {BANK_CONTACT_INFO.email}
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
 
@@ -160,10 +160,10 @@ export const DashboardInfoFooter = () => {
             <Phone className="w-3 h-3" />
             {BANK_CONTACT_INFO.phone}
           </a>
-          <span>|</span>
+          {/* <span>|</span>
           <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="hover:text-blue-600">
             Support
-          </a>
+          </a> */}
         </div>
       </div>
     </div>

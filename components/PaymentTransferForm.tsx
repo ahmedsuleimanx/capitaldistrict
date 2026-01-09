@@ -313,7 +313,7 @@ const PaymentTransferForm = ({ accounts = [], user }: PaymentTransferFormProps) 
         </p>
         <div className="mt-4 p-4 bg-white rounded-lg border border-red-100 text-sm text-gray-600">
           <p className="font-medium text-gray-700 mb-2">Need Help?</p>
-          <p>Call us at: <span className="font-semibold">(03) 6255 2679</span></p>
+          <p>Call us at: <span className="font-semibold">(03) 3465 0415</span></p>
           <p>55 Gilbert Street, Cooee, Tasmania</p>
         </div>
       </div>
