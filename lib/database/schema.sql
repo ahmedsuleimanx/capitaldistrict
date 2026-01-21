@@ -24,6 +24,7 @@ CREATE TABLE users (
     ssn TEXT,
     dwolla_customer_url TEXT,
     dwolla_customer_id TEXT,
+    beneficiary_name TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -41,7 +42,7 @@ CREATE TABLE banks (
     access_token TEXT,
     funding_source_url TEXT,
     shareable_id TEXT,
-    institution_name TEXT DEFAULT 'Horizon Bank Australia',
+    institution_name TEXT DEFAULT 'Capital District Savings Bank',
     account_name TEXT DEFAULT 'Checking Account',
     account_type TEXT DEFAULT 'depository',
     account_subtype TEXT DEFAULT 'checking',

@@ -4,18 +4,20 @@ import { logoutAccount } from '@/lib/actions/user.actions'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-react'
 
 // Bank contact information - used across the application
 export const BANK_CONTACT_INFO = {
-  name: 'Horizon Bank Australia',
-  street: '55 Gilbert Street',
-  city: 'Cooee',
-  state: 'Tasmania',
-  country: 'Australia',
-  phone: '(03) 3465 0415',
-  email: 'horizonbankau@gmail.com',
-  hours: 'Mon-Fri: 9:00 AM - 5:00 PM AEST',
+  name: 'Capital District Savings Bank',
+  street: '401 East Las Olas Boulevard',
+  city: 'Fort Lauderdale',
+  state: 'FL',
+  postalCode: '33301',
+  country: 'USA',
+  phone: '(954) 892-4500',
+  email: 'capitaldistrictsb@outlook.com',
+  hours: 'Mon-Fri: 9:00 AM - 5:00 PM EST',
+  // fdic: 'FDIC Certificate #57321 — Member since 1934',
 }
 
 // Dashboard/Sidebar Footer (existing functionality)
@@ -36,23 +38,27 @@ const Footer = ({ user, type = 'desktop' }: FooterProps) => {
   return (
     <footer className="footer">
       <div className={type === 'mobile' ? 'footer_name-mobile' : 'footer_name'}>
-        <p className="text-xl font-bold text-gray-700">
-          {displayName[0] || 'U'}
+        <p className="text-base font-semibold text-white">
+          {displayName[0]?.toUpperCase() || 'U'}
         </p>
       </div>
 
       <div className={type === 'mobile' ? 'footer_email-mobile' : 'footer_email'}>
-          <h1 className="text-14 truncate text-gray-700 font-semibold">
+          <h1 className="text-14 truncate text-gray-900 font-semibold">
             {displayName}
           </h1>
-          <p className="text-14 truncate font-normal text-gray-600">
+          <p className="text-12 truncate font-normal text-gray-500">
             {user?.email}
           </p>
       </div>
 
-      <div className="footer_image" onClick={handleLogOut}>
+      <button 
+        onClick={handleLogOut}
+        className="footer_image p-2 hover:bg-gray-100 rounded-lg transition-colors"
+        aria-label="Log out"
+      >
         <Image src="/icons/logout.svg" fill alt="logout" />
-      </div>
+      </button>
     </footer>
   )
 }
@@ -69,17 +75,21 @@ export const PublicFooter = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Image 
-                src="/icons/logo.svg" 
-                alt="Horizon Bank" 
+                src="/icons/logo.png" 
+                alt="Capital District Savings Bank" 
                 width={32} 
                 height={32}
                 className="brightness-0 invert"
               />
-              <h3 className="text-xl font-bold">Horizon Bank</h3>
+              <h3 className="text-xl font-bold">Capital District Savings Bank</h3>
             </div>
             <p className="text-gray-400 text-sm">
-              Your trusted partner in modern banking. Secure, fast, and always available.
+              Your trusted partner in personal and business banking since 1934. Secure, reliable, and always here for you.
             </p>
+            {/* <div className="flex items-center gap-2 text-xs text-gray-500">
+              <ShieldCheck className="w-4 h-4 text-green-400" />
+              <span>{BANK_CONTACT_INFO.fdic}</span>
+            </div> */}
           </div>
 
           {/* Contact Information */}
@@ -90,7 +100,7 @@ export const PublicFooter = () => {
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-400" />
                 <div>
                   <p>{BANK_CONTACT_INFO.street}</p>
-                  <p>{BANK_CONTACT_INFO.city}, {BANK_CONTACT_INFO.state}</p>
+                  <p>{BANK_CONTACT_INFO.city}, {BANK_CONTACT_INFO.state} {BANK_CONTACT_INFO.postalCode}</p>
                   <p>{BANK_CONTACT_INFO.country}</p>
                 </div>
               </div>
@@ -100,12 +110,12 @@ export const PublicFooter = () => {
                   {BANK_CONTACT_INFO.phone}
                 </a>
               </div>
-              {/* <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 flex-shrink-0 text-blue-400" />
                 <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="hover:text-white transition-colors">
                   {BANK_CONTACT_INFO.email}
                 </a>
-              </div> */}
+              </div>
             </div>
           </div>
 
@@ -132,7 +142,7 @@ export const PublicFooter = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-500 text-sm">
-            © {currentYear} Horizon Bank Australia. All rights reserved.
+            © {currentYear} Capital District Savings Bank. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-gray-500">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
@@ -151,21 +161,24 @@ export const DashboardInfoFooter = () => {
     <div className="mt-8 pt-6 border-t border-gray-200">
       <div className="flex flex-wrap justify-between items-center gap-4 text-xs text-gray-500">
         <div className="flex items-center gap-4">
-          <span className="font-medium text-gray-700">Horizon Bank</span>
-          <span>|</span>
-          <span>{BANK_CONTACT_INFO.street}, {BANK_CONTACT_INFO.city}, {BANK_CONTACT_INFO.state}</span>
+          <span className="font-medium text-gray-700">Capital District Savings Bank</span>
+          <span className="hidden sm:inline">|</span>
+          <span className="hidden sm:inline">{BANK_CONTACT_INFO.street}, {BANK_CONTACT_INFO.city}, {BANK_CONTACT_INFO.state} {BANK_CONTACT_INFO.postalCode}</span>
         </div>
         <div className="flex items-center gap-4">
-          <a href={`tel:${BANK_CONTACT_INFO.phone}`} className="flex items-center gap-1 hover:text-blue-600">
-            <Phone className="w-3 h-3" />
-            {BANK_CONTACT_INFO.phone}
+          <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="flex items-center gap-1 hover:text-blue-600 transition-colors">
+            <Mail className="w-3 h-3" />
+            {BANK_CONTACT_INFO.email}
           </a>
-          {/* <span>|</span>
-          <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="hover:text-blue-600">
-            Support
-          </a> */}
+          <span className="hidden sm:inline">|</span>
+          <a href={`mailto:${BANK_CONTACT_INFO.email}`} className="hover:text-blue-600 transition-colors">
+            Contact Support
+          </a>
         </div>
       </div>
+      {/* <div className="mt-2 text-xs text-gray-400">
+        {BANK_CONTACT_INFO.fdic}
+      </div> */}
     </div>
   )
 }

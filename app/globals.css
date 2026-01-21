@@ -43,6 +43,19 @@
   background: #7878a3;
 }
 
+/* Profile Page */
+.profile-page {
+  padding: 2rem;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+@media (max-width: 640px) {
+  .profile-page {
+    padding: 1rem;
+  }
+}
+
 @layer utilities {
   .input-class {
     @apply text-16 placeholder:text-16 rounded-lg border border-gray-300 text-gray-900 placeholder:text-gray-500;
@@ -336,32 +349,32 @@
 
   /* Footer */
   .footer {
-    @apply flex cursor-pointer items-center justify-between gap-2 py-6;
+    @apply flex cursor-pointer items-center justify-between gap-3 py-4 px-2;
   }
 
   .footer_name {
-    @apply flex size-10 items-center justify-center rounded-full bg-gray-200 max-xl:hidden;
+    @apply flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white max-xl:hidden;
   }
 
   .footer_email {
-    @apply flex flex-1 flex-col justify-center max-xl:hidden;
+    @apply flex flex-1 flex-col justify-center max-xl:hidden overflow-hidden;
   }
 
   .footer_name-mobile {
-    @apply flex size-10 items-center justify-center rounded-full bg-gray-200;
+    @apply flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex-shrink-0;
   }
 
   .footer_email-mobile {
-    @apply flex flex-1 flex-col justify-center;
+    @apply flex flex-1 flex-col justify-center overflow-hidden;
   }
 
   .footer_image {
-    @apply relative size-5 max-xl:w-full max-xl:flex max-xl:justify-center max-xl:items-center;
+    @apply relative size-6 cursor-pointer hover:opacity-70 transition-opacity max-xl:w-full max-xl:flex max-xl:justify-center max-xl:items-center;
   }
 
   /* Sidebar */
   .sidebar {
-    @apply sticky left-0 top-0 flex h-screen w-fit flex-col  justify-between border-r border-gray-200 bg-white pt-8 text-white max-md:hidden sm:p-4 xl:p-6 2xl:w-[355px];
+    @apply sticky left-0 top-0 flex h-screen w-fit flex-col border-r border-gray-200 bg-white pt-6 text-white max-md:hidden sm:p-4 xl:p-6 2xl:w-[280px] transition-all duration-200;
   }
 
   .sidebar-logo {
@@ -369,10 +382,193 @@
   }
 
   .sidebar-link {
-    @apply flex gap-3 items-center py-1 md:p-3 2xl:p-4 rounded-lg justify-center xl:justify-start;
+    @apply flex gap-3 items-center py-2 md:py-3 px-3 2xl:px-4 rounded-xl justify-center xl:justify-start;
   }
 
   .sidebar-label {
-    @apply text-16 font-semibold text-black-2 max-xl:hidden;
+    @apply text-[15px] font-medium text-gray-600 max-xl:hidden whitespace-nowrap;
+  }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 640px) {
+  .total-balance {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .total-balance-amount {
+    font-size: 1.5rem;
+  }
+
+  .bank-card {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .transactions-account {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header-box-title {
+    font-size: 1.25rem;
+  }
+
+  .payment-transfer_form-item {
+    flex-direction: column;
+  }
+
+  .payment-transfer_form-content {
+    max-width: 100%;
+  }
+
+  /* Add Bank Page Responsive */
+  .add-bank-container {
+    padding: 1rem;
+  }
+
+  /* Profile Page Responsive */
+  .profile-page {
+    padding: 1rem;
+  }
+
+  .profile-page h1 {
+    font-size: 1.5rem;
+  }
+
+  /* Table Responsive */
+  .transactions-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    white-space: nowrap;
+    padding: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Form inputs responsive */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+@media (max-width: 480px) {
+  .home-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .my-banks,
+  .transactions,
+  .payment-transfer {
+    padding: 1rem;
+  }
+
+  .recent-transactions-label {
+    font-size: 1.125rem;
+  }
+
+  .bank-card_content {
+    padding: 0.75rem;
+  }
+
+  /* Add Bank Page - Mobile optimizations */
+  .add-bank-form {
+    padding: 1rem;
+  }
+
+  /* Header adjustments */
+  .header-box {
+    padding: 0 0.5rem;
+  }
+
+  /* Right sidebar hide on very small screens */
+  .right-sidebar {
+    display: none;
+  }
+
+  /* Profile cards */
+  .profile-page .rounded-2xl {
+    padding: 1rem;
+  }
+
+  /* Transaction category chips */
+  .category-badge {
+    font-size: 0.625rem;
+    padding: 0.125rem 0.375rem;
+  }
+}
+
+/* Tablet Responsive */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .sidebar {
+    width: 80px;
+    padding: 0.75rem;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+  }
+
+  .sidebar-label {
+    display: none;
+  }
+
+  .home-content {
+    padding: 1.5rem;
+  }
+
+  .right-sidebar {
+    width: 280px;
+  }
+}
+
+/* Touch-friendly mobile improvements */
+@media (hover: none) and (pointer: coarse) {
+  .sidebar-link,
+  .mobilenav-sheet_close,
+  .view-all-btn,
+  .form-btn,
+  button {
+    min-height: 44px;
+  }
+
+  .footer_image {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Better tap targets for links */
+  a:not(.btn) {
+    padding: 0.25rem 0;
+  }
+
+  /* Larger checkboxes and radios */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sidebar,
+  .right-sidebar,
+  .mobilenav-sheet,
+  footer {
+    display: none !important;
+  }
+
+  .home-content {
+    width: 100% !important;
+    padding: 0 !important;
   }
 }

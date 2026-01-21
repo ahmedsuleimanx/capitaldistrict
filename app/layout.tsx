@@ -12,10 +12,10 @@ const ibmPlexSerif = IBM_Plex_Serif({
 })
 
 export const metadata: Metadata = {
-  title: "Horizon",
-  description: "Horizon is a modern banking platform for everyone.",
+  title: "Capital District Savings Bank",
+  description: "Capital District Savings Bank - Your trusted partner in personal and business banking since 1934.",
   icons: {
-    icon: '/icons/logo.svg'
+    icon: '/icons/favicon.png'
   }
 };
 

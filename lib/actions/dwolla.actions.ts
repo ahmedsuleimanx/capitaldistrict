@@ -11,22 +11,38 @@ const getEnvironment = (): "production" | "sandbox" => {
     case "production":
       return "production";
     default:
-      throw new Error(
-        "Dwolla environment should either be set to `sandbox` or `production`"
-      );
+      // Default to sandbox for development/demo mode
+      return "sandbox";
   }
 };
 
-const dwollaClient = new Client({
-  environment: getEnvironment(),
-  key: process.env.DWOLLA_KEY as string,
-  secret: process.env.DWOLLA_SECRET as string,
-});
+// Initialize Dwolla client only if keys are available
+let dwollaClient: Client | null = null;
+
+try {
+  const key = process.env.DWOLLA_KEY;
+  const secret = process.env.DWOLLA_SECRET;
+  
+  if (key && secret) {
+    dwollaClient = new Client({
+      environment: getEnvironment(),
+      key,
+      secret,
+    });
+  }
+} catch (error) {
+  console.warn("Dwolla client not initialized - running in demo mode");
+}
 
 // Create a Dwolla Funding Source using a Plaid Processor Token
 export const createFundingSource = async (
   options: CreateFundingSourceOptions
 ) => {
+  if (!dwollaClient) {
+    console.warn("Dwolla not configured - skipping funding source creation");
+    return null;
+  }
+  
   try {
     return await dwollaClient
       .post(`customers/${options.customerId}/funding-sources`, {
@@ -40,6 +56,11 @@ export const createFundingSource = async (
 };
 
 export const createOnDemandAuthorization = async () => {
+  if (!dwollaClient) {
+    console.warn("Dwolla not configured - skipping authorization");
+    return null;
+  }
+  
   try {
     const onDemandAuthorization = await dwollaClient.post(
       "on-demand-authorizations"
@@ -54,6 +75,11 @@ export const createOnDemandAuthorization = async () => {
 export const createDwollaCustomer = async (
   newCustomer: NewDwollaCustomerParams
 ) => {
+  if (!dwollaClient) {
+    console.warn("Dwolla not configured - skipping customer creation");
+    return null;
+  }
+  
   try {
     return await dwollaClient
       .post("customers", newCustomer)
@@ -68,6 +94,11 @@ export const createTransfer = async ({
   destinationFundingSourceUrl,
   amount,
 }: TransferParams) => {
+  if (!dwollaClient) {
+    console.warn("Dwolla not configured - skipping transfer");
+    return null;
+  }
+  
   try {
     const requestBody = {
       _links: {
@@ -96,6 +127,11 @@ export const addFundingSource = async ({
   processorToken,
   bankName,
 }: AddFundingSourceParams) => {
+  if (!dwollaClient) {
+    console.warn("Dwolla not configured - skipping funding source addition");
+    return null;
+  }
+  
   try {
     // create dwolla auth link
     const dwollaAuthLinks = await createOnDemandAuthorization();

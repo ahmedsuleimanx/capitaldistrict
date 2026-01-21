@@ -51,7 +51,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
       currentBalance: parseFloat(bank.current_balance) || 0,
       institutionId: bank.bank_id,
       name: bank.account_name || 'Checking Account',
-      officialName: bank.institution_name || 'Horizon Bank',
+      officialName: bank.institution_name || 'Capital District Savings Bank',
       mask: bank.mask || '0000',
       type: bank.account_type || 'depository',
       subtype: bank.account_subtype || 'checking',
@@ -143,9 +143,9 @@ export const getInstitution = async ({
     // In production, you would use Plaid's institutionsGetById
     return parseStringify({
       institution_id: institutionId,
-      name: 'Horizon Bank Australia',
+      name: 'Capital District Savings Bank',
       logo: null,
-      primary_color: '#0066CC',
+      primary_color: '#1e3a5f',
     });
   } catch (error) {
     console.error("An error occurred while getting the institution:", error);

@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey;
 
 // Create a Supabase client for server-side operations with session
 export async function createSessionClient() {
@@ -30,6 +30,7 @@ export async function createSessionClient() {
 }
 
 // Create a Supabase admin client with service role key for privileged operations
+// Falls back to anon key if service role key is not available (demo mode)
 export async function createAdminClient() {
   const supabase = createClient(supabaseUrl, supabaseServiceKey, {
     auth: {
@@ -40,4 +41,3 @@ export async function createAdminClient() {
 
   return supabase;
 }
-
